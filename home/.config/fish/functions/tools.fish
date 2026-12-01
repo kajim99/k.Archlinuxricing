@@ -176,6 +176,7 @@ function tools --description 'Show useful shortcuts for z, fzf, yazi, fd, bat, f
             'flatpak-nvidia-sync' 'match the Flatpak Nvidia driver to the system one (Sober on the RTX); runs at login' \
             'phone-tether'      'service: phone USB ethernet on plug-in (started at login)' \
             'boot-check'        'is Arch still bootable? (kernel + initramfs + Nvidia in /boot); runs after every package change' \
+            'boot-alarm'        'red full-screen DON\'T-RESTART alarm that boot-check opens (F fixes, C copies, R re-checks, IGNORE dismisses)' \
             'doom'              'test the DON\'T-RESTART alarm: windows vanish, clock rains away, rain turns red (fake failure)' \
             'doom rescue'       'emergency: force windows, bar and violet rain back if the alarm got stuck' \
             'doom off'          'end the doom test / dismiss a false alarm (windows, bar, rain come back)' \
