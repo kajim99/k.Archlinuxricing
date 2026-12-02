@@ -38,3 +38,4 @@
 /home/kareem/.config/mpv/mpv.conf
 /home/kareem/.config/mpv/script-opts/osc.conf
 ~/.config/quickshell/ii/modules/ii/sidebarRight/todo/TaskList.qml
+/home/kareem/.local/bin/claude-statusline

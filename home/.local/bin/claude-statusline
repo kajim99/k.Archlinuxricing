@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Claude Code status line (2026-12-02): model + last task tier (light/medium/hard) + folder, violet/blue.
+# Tier file is written by the hooks in ~/.claude/settings.json (claude-tier).
+j=$(cat); V=$'\e[38;2;135;3;255m'; B=$'\e[38;2;0;89;231m'; D=$'\e[38;2;61;79;168m'; R=$'\e[0m'
+model=$(jq -r '.model.display_name // .model.id // "?"' <<<"$j"); sid=$(jq -r '.session_id // ""' <<<"$j")
+dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$j"); dir=${dir/#$HOME/\~}
+tier=$(cat "$HOME/.local/state/claude-tier/$sid" 2>/dev/null || echo medium)
+case $tier in light) t="${B}● light${R}";; hard) t="${V}● hard → Opus${R}";; *) t="${D}● medium${R}";; esac
+printf '%s%s%s  %s  %s%s%s' "$V" "$model" "$R" "$t" "$D" "$dir" "$R"

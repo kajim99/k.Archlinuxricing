@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Hook helper (2026-12-02): records the current task tier per Claude session for the status line.
+# UserPromptSubmit: /light -> light, /hard -> hard, else medium. PreToolUse(Agent): hard-opus -> hard, light-haiku -> light.
+j=$(cat); sid=$(jq -r '.session_id // empty' <<<"$j"); [ -n "$sid" ] || exit 0
+d="$HOME/.local/state/claude-tier"; mkdir -p "$d"
+case $(jq -r '.hook_event_name // empty' <<<"$j") in
+  UserPromptSubmit) p=$(jq -r '.prompt // ""' <<<"$j")
+    case $p in /light*) echo light;; /hard*|/H-doctor*) echo hard;; *) echo medium;; esac > "$d/$sid";;
+  PreToolUse) case $(jq -r '.tool_input.subagent_type // ""' <<<"$j") in
+    hard-opus) echo hard > "$d/$sid";; light-haiku) echo light > "$d/$sid";; esac;;
+esac
+find "$d" -type f -mtime +7 -delete 2>/dev/null; exit 0

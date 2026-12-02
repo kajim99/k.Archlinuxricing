@@ -177,6 +177,10 @@ function tools --description 'Show useful shortcuts for z, fzf, yazi, fd, bat, f
             'phone-tether'      'service: phone USB ethernet on plug-in (started at login)' \
             'boot-check'        'is Arch still bootable? (kernel + initramfs + Nvidia in /boot); runs after every package change' \
             'boot-alarm'        'red full-screen DON\'T-RESTART alarm that boot-check opens (F fixes, C copies, R re-checks, IGNORE dismisses)' \
+            '/hard <task>'      'Claude: run this task on Opus (main chat is Sonnet; hard tasks also go to Opus by themselves)' \
+            '/light <task>'     'Claude: run this task on Haiku (quick, cheap)' \
+            'claude-statusline' 'Claude status line: model + task tier (light / medium / hard → Opus)' \
+            'claude-tier'       'hook: records each Claude task tier for the status line' \
             'doom'              'test the DON\'T-RESTART alarm: windows vanish, clock rains away, rain turns red (fake failure)' \
             'doom rescue'       'emergency: force windows, bar and violet rain back if the alarm got stuck' \
             'doom off'          'end the doom test / dismiss a false alarm (windows, bar, rain come back)' \
