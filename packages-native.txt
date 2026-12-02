@@ -76,6 +76,7 @@ mpvpaper
 nano
 nodejs-lts-krypton
 noto-fonts-cjk
+npm
 nvidia-open
 nvidia-prime
 nvidia-settings
