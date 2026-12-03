@@ -2,10 +2,11 @@
 # Toggles the matrix rain layer (N-CM style; it IS the wallpaper now, below the desktop clock and windows).
 # Usage: matrix-toggle.sh [start]   ("start" is for login: only starts it if not running and not switched off)
 # Turning it off with the toggle is remembered across logins until it's toggled back on.
-SCRIPT=~/.config/hypr/custom/scripts/matrix-rain.py
+SCRIPT=~/.config/hypr/custom/scripts/matrix-rain.py   # Python fallback
+BIN=~/.local/bin/matrix-rain                          # Rust version (2026-12-02), used when present
 OFF_FLAG=~/.local/state/matrix-rain.off
 LOG=~/.cache/matrix-rain-start.log
-PATTERN="^python3 -I .*/matrix-rain\.py$"
+PATTERN="^(python3 -I .*/matrix-rain\.py|$HOME/\.local/bin/matrix-rain)$"
 
 launch() {
     # N-CM (2026-11-16): solid #05010d on the wallpaper layer, so end-4's desktop clock (bottom layer) stays on top
@@ -15,7 +16,7 @@ launch() {
         -o background=#05010d -o background_opacity=1 -o window_margin_width=0 -o font_size=12 \
         -o "font_family=JetBrainsMono Nerd Font" \
         -o allow_remote_control=socket-only -o "listen_on=unix:$XDG_RUNTIME_DIR/matrix-rain.kitty" \
-        sh -c "exec python3 -I '$SCRIPT' 2>>'$LOG'"   # exec keeps the process name for $PATTERN; errors go to the log
+        sh -c "if [ -x $BIN ]; then exec $BIN 2>>'$LOG'; else exec python3 -I '$SCRIPT' 2>>'$LOG'; fi"   # exec keeps the process name for $PATTERN; errors go to the log
 }
 
 # Watcher (started at login): brings the rain back if it dies, unless it was switched off.

@@ -42,7 +42,7 @@ LockScreen {
         target: GlobalStates
         function onScreenLockedChanged() {
             // Matrix rain: violet-left / blue-right while locked (see hypr/custom/scripts/matrix-rain.py)
-            Quickshell.execDetached(["pkill", "--signal", GlobalStates.screenLocked ? "RTMIN+1" : "RTMIN+2", "-f", "matrix-rain\\.py"])
+            Quickshell.execDetached(["pkill", "--signal", GlobalStates.screenLocked ? "RTMIN+1" : "RTMIN+2", "-f", "^(python3 -I .*/matrix-rain\\.py|/home/kareem/\\.local/bin/matrix-rain)$"])
             if (GlobalStates.screenLocked) {
                 // Lock: save workspace per monitor and move all to temp workspace in one batch
                 var next = {}

@@ -94,6 +94,7 @@ pwnedornot
 qemu-desktop
 qt6-multimedia-ffmpeg
 reflector
+rustup
 sane
 sddm
 sddm-astronaut-theme

@@ -14,7 +14,7 @@ hypr() { hyprctl eval "$1" >/dev/null 2>&1; }
 
 pause_eye_candy() {
     pkill -STOP -x mpvpaper
-    pkill -STOP -f '^python3 -I .*/matrix-rain\.py$'
+    pkill -STOP -f '^(python3 -I .*/matrix-rain\.py|/home/kareem/\.local/bin/matrix-rain)$'
 }
 
 battery_mode() {
@@ -42,7 +42,7 @@ ac_mode() {
     if [[ -e $ST/brightness ]]; then brightnessctl -q set "$(cat "$ST/brightness")"; rm -f "$ST/brightness"; fi
     if [[ -e $ST/kbd ]]; then brightnessctl -q -d "$KBD" set "$(cat "$ST/kbd")"; rm -f "$ST/kbd"; fi
     pkill -CONT -x mpvpaper
-    pkill -CONT -f '^python3 -I .*/matrix-rain\.py$'
+    pkill -CONT -f '^(python3 -I .*/matrix-rain\.py|/home/kareem/\.local/bin/matrix-rain)$'
 }
 
 last=""

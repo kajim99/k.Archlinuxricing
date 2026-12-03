@@ -20,7 +20,7 @@ fi
 D=$XDG_RUNTIME_DIR/boot-alarm; rm -rf "$D"; mkdir -p "$D"
 BIN=$HOME/.local/bin
 SCRIPTS=$HOME/.config/hypr/custom/scripts
-RAIN_RE="^python3 -I $SCRIPTS/matrix-rain\.py$"
+RAIN_RE="^(python3 -I $SCRIPTS/matrix-rain\.py|$HOME/\.local/bin/matrix-rain)$"
 SOCK=$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock
 hy() { hyprctl eval "$1" >/dev/null 2>&1; }
 move() { hy "hl.dispatch(hl.dsp.window.move({ workspace = \"$2\", follow = false, window = \"address:$1\" }))"; }
