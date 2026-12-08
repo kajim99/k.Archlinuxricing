@@ -18,6 +18,7 @@ illogical-impulse-screencapture
 illogical-impulse-toolkit
 illogical-impulse-widgets
 mpvpaper
+niri-display-settings-git
 protonup-qt-bin
 sddm-astronaut-theme
 spicetify-cli

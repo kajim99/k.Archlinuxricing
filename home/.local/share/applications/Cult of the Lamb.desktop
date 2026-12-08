@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Cult of the Lamb
+Comment=Play this game on Steam
+Exec=steam steam://rungameid/1313140
+Icon=steam_icon_1313140
+Terminal=false
+Type=Application
+Categories=Game;

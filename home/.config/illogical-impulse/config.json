@@ -119,8 +119,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "ncm",
                 "styleLocked": "ncm",
-                "x": 646.28125,
-                "y": 247.5
+                "x": 595.32421875,
+                "y": 169.72265625
             },
             "weather": {
                 "enable": false,
@@ -167,7 +167,7 @@
             "showColorPicker": false,
             "showDarkModeToggle": false,
             "showKeyboardToggle": true,
-            "showMicToggle": true,
+            "showMicToggle": false,
             "showPerformanceProfileToggle": false,
             "showScreenRecord": false,
             "showScreenSnip": true
@@ -540,7 +540,7 @@
     "workSafety": {
         "enable": {
             "clipboard": false,
-            "wallpaper": false
+            "wallpaper": true
         },
         "triggerCondition": {
             "fileKeywords": [
