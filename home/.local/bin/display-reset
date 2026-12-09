@@ -1,0 +1,21 @@
+#!/bin/bash
+# display-reset (2026-12-09): undo nwg-displays changes -> laptop on, TV mirrors it at 1080p60.
+# Restores ~/.config/hypr/monitors.lua from monitors.lua.good (old file kept as monitors.lua.last) and reloads Hyprland.
+set -e
+D=~/.config/hypr
+[[ -f $D/monitors.lua.good ]] || { echo "missing $D/monitors.lua.good"; exit 1; }
+if ! cmp -s $D/monitors.lua $D/monitors.lua.good; then cp -a $D/monitors.lua $D/monitors.lua.last; fi
+cp $D/monitors.lua.good $D/monitors.lua
+[[ -n $HYPRLAND_INSTANCE_SIGNATURE ]] || export HYPRLAND_INSTANCE_SIGNATURE=$(ls -t "$XDG_RUNTIME_DIR/hypr/" | head -1)
+# Hyprland 0.57.2 crashes (initFB abort) if a reload re-enables a disabled eDP-1 -> log out/in instead
+if hyprctl monitors all | grep -A12 '^Monitor eDP-1' | grep -q 'disabled: true'; then
+    echo "Laptop screen is disabled: config restored, but a live reload would crash Hyprland."
+    echo "Log out and back in (or reboot) to apply it."
+    exit 0
+fi
+hyprctl reload >/dev/null
+sleep 1
+# laptop Hz: 60 while a TV is connected, else 144 (power-watch keeps this in sync too)
+if hyprctl monitors all | grep '^Monitor' | grep -qv eDP-1; then hz=60; else hz=144; fi
+hyprctl eval "hl.monitor({ output = \"eDP-1\", mode = \"1920x1080@$hz\", position = \"0x0\", scale = 1 })" >/dev/null
+hyprctl monitors | grep -E '^Monitor|@|mirrorOf'

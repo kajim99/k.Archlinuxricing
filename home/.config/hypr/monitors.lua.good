@@ -1,0 +1,7 @@
+-- Monitor layout (2026-12-09). Loaded by hyprland.lua ("nwg-displays support").
+-- Laptop always on; any TV mirrors it at 1080p60. power-watch.sh drops the laptop to 60 Hz while a TV is connected.
+-- WARNING: saving in nwg-displays overwrites this file. To undo that: run `display-reset` (restores monitors.lua.good).
+hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "0x0", scale = 1 })
+hl.monitor({ output = "desc:Samsung Electric Company SAMSUNG 0x01000E00", mode = "1920x1080@60", position = "auto", scale = 1, mirror = "eDP-1" })
+hl.monitor({ output = "desc:CTV Smart TV 0x00000001", mode = "1920x1080@60", position = "auto", scale = 1, mirror = "eDP-1" })
+hl.monitor({ output = "HDMI-A-5", mode = "1920x1080@60", position = "auto", scale = 1, mirror = "eDP-1" })

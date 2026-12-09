@@ -29,6 +29,13 @@ battery_mode() {
     pause_eye_candy
 }
 
+# 2026-12-09: plugged in -> laptop 144 Hz, but 60 Hz while a TV/external screen is connected (it mirrors eDP-1)
+has_ext() { hyprctl monitors all 2>/dev/null | grep '^Monitor' | grep -qv eDP-1; }
+set_ac_hz() {
+    if has_ext; then ext=1; hz=60; else ext=0; hz=144; fi
+    hypr "hl.monitor({ output = \"eDP-1\", mode = \"1920x1080@$hz\", position = \"0x0\", scale = 1 })"
+}
+
 ac_mode() {
     # back to the mode from before unplugging: purple max / red performance stay, anything else -> Balanced
     case "$(cat "$ST/profile" 2>/dev/null)" in
@@ -37,7 +44,7 @@ ac_mode() {
         *) "$HOME/.local/bin/power-mode" balanced ;;
     esac
     rm -f "$ST/profile"
-    hypr 'hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "0x0", scale = 1 })'
+    set_ac_hz
     hypr 'hl.config({ decoration = { blur = { enabled = true }, shadow = { enabled = true } }, animations = { enabled = true } })'
     if [[ -e $ST/brightness ]]; then brightnessctl -q set "$(cat "$ST/brightness")"; rm -f "$ST/brightness"; fi
     if [[ -e $ST/kbd ]]; then brightnessctl -q -d "$KBD" set "$(cat "$ST/kbd")"; rm -f "$ST/kbd"; fi
@@ -55,6 +62,11 @@ while true; do
         pause_eye_candy
     elif [[ "$("$HOME/.local/bin/power-mode" get)" == performance ]]; then
         "$HOME/.local/bin/power-mode" max   # plugged in: red Performance (e.g. from Fn+Q) -> purple max
+    fi
+    # plugged in: TV connected/disconnected since last check -> switch laptop 60/144 Hz
+    if [[ "$now" != 0 ]]; then
+        if has_ext; then e=1; else e=0; fi
+        [[ "$e" != "$ext" ]] && set_ac_hz
     fi
     sleep 5
 done
