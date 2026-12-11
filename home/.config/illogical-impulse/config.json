@@ -119,8 +119,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "ncm",
                 "styleLocked": "ncm",
-                "x": 516.19140625,
-                "y": 219.92578125
+                "x": 600.7265625,
+                "y": 225.05078125
             },
             "weather": {
                 "enable": false,
