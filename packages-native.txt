@@ -102,6 +102,7 @@ sane
 sddm
 sddm-astronaut-theme
 simple-scan
+sl
 spicetify-cli
 spiderfoot
 spotify
